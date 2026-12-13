@@ -40,7 +40,7 @@ hallucination_prompt = ChatPromptTemplate.from_messages(
              
              <LLMGeneration>
              {generation}
-             <LLMGeneration>
+             </LLMGeneration>
              """,
         ),
     ]
