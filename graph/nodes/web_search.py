@@ -14,8 +14,8 @@ web_search_tool = TavilySearch(max_results=3)
 
 def web_search(state: GraphState) -> Dict[str, Any]:
     print("----- WEB SEARCH -----")
-    question = state["question"]
-    documents = state["documents"]
+    question = state.get("question")
+    documents = list(state.get("documents", []))
 
     tavily_results = web_search_tool.invoke({"query": question})
     joined_tavily_results = "\n\n".join(
@@ -23,7 +23,7 @@ def web_search(state: GraphState) -> Dict[str, Any]:
     )
     web_results = Document(page_content=joined_tavily_results)
 
-    if documents is not None:
+    if documents:
         documents.append(web_results.page_content)
     else:
         documents = [web_results.page_content]
@@ -32,4 +32,4 @@ def web_search(state: GraphState) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    web_search(state={"question": "agent memory", "documents": None})
+    web_search(state={"question": "agent memory"})
