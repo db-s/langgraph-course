@@ -28,6 +28,7 @@ def grade_documents(state: GraphState) -> Dict[str, Any]:
             {"question": question, "document": document, "web_search": web_search}
         )
         grade = score.binary_score
+
         if grade.lower() == "yes":
             print("----- GRADE: DOCUMENT RELEVANT -----")
             filtered_docs.append(document)

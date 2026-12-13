@@ -18,14 +18,29 @@ class GradeDocuments(BaseModel):
 
 structured_llm_grader = llm.with_structured_output(GradeDocuments)  # include_raw=True
 
-system_prompt = """You are a grader assessing relevance of a retrieved document to a user question. \n 
-    If the document contains keyword(s) or semantic meaning related to the question, grade it as relevant. \n
-    Give a binary score 'yes' or 'no' score to indicate whether the document is relevant to the question."""
+SYSTEM_PROMPT = """
+You are a grader assessing relevance of a retrieved document to a user question.
+
+If the document contains keyword(s) or semantic meaning related to the question, grade it as relevant.
+
+Give a binary score 'yes' or 'no' score to indicate whether the document is relevant to the question.
+"""
 
 grade_prompt = ChatPromptTemplate.from_messages(
     [
-        ("system", system_prompt),
-        ("human", "Retrieved Document: \n\n {document} \n\n User Question: {question}"),
+        ("system", SYSTEM_PROMPT),
+        (
+            "human",
+            """
+            <RetrievedDocument>
+            {document} 
+            </RetrievedDocument>
+            
+            <UserQuestion>
+            {question}
+            </UserQuestion>
+            """,
+        ),
     ]
 )
 

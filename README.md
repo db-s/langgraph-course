@@ -1,3 +1,11 @@
 ## Agentic RAG
 
-![Agentic_RAG](./flow.png)
+### Corrective RAG Flow
+
+![Corrective_RAG](./flow_crag.png)
+
+---
+
+### Self RAG Flow
+
+![Self_RAG](./flow_srag.png)
